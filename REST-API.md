@@ -34,7 +34,7 @@ All API endpoints are prefixed with `https://uscv2.naviensmartcontrol.com` (e.g.
 POST body must contain a userID and password parameter with the user's credentials in clear text (x-www-form-urlencoded)  
 
 #### Sample Response   
-```
+```JSON
 {
     "msg": "MAINUSER_DEVICELIST_SUCCESS",
     "data": "[{\"PID\":\"12345\",\"GID\":\"1234567891234567\",\"AID\":\"0\",\"UID\":\"12345\",\"PCD\":\"1\",\"State\":\"1\",\"HwRev\":\"\",\"SwRev\":\"\",\"ConnectionTime\":\"2/17/2022 1:36:13 AM\",\"ServerIP\":\"1.2.3.4\",\"ServerPort\":\"6001\",\"AName\":\"REMOTE\",\"CountryCD\":\"1\",\"NickName\":\"My_Navilink\",\"NickName2\":\"\",\"ZipCode\":\"12345\",\"TimeZone\":\"GMTM08:00\",\"DeviceInfo\":\"2\",\"InstallerInfo\":\"\",\"MainUserID\":\"myusername\",\"InstallerID\":\"\",\"isErrorAlarm\":\"1\",\"isETCAlarm\":\"1\"}]"
