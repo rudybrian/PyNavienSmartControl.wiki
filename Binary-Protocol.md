@@ -1,4 +1,3 @@
-# Binary Protocol
 The binary protocol is used by connecting to TCP port 6001 on uscv2.naviensmartcontrol.com. 
 
 ## Request Types
