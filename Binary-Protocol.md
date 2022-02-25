@@ -4,7 +4,7 @@ The binary protocol is used by connecting to TCP port 6001 on uscv2.naviensmartc
 1. [Initial Connection Request](https://github.com/rudybrian/PyNavienSmartControl/wiki/Binary-Protocol#initial-connection-request)
 1. [State Request](https://github.com/rudybrian/PyNavienSmartControl/wiki/Binary-Protocol#state-request)
 1. [Device Control Request](https://github.com/rudybrian/PyNavienSmartControl/wiki/Binary-Protocol#device-control-request)
-1. [Trend Sample Monthly Request](https://github.com/rudybrian/PyNavienSmartControl/wiki/Binary-Protocol#trend-sample-request)
+1. [Trend Sample Request](https://github.com/rudybrian/PyNavienSmartControl/wiki/Binary-Protocol#trend-sample-request)
 1. [Trend Monthly Request](https://github.com/rudybrian/PyNavienSmartControl/wiki/Binary-Protocol#trend-monthly-request)
 1. [Trend Yearly Request](https://github.com/rudybrian/PyNavienSmartControl/wiki/Binary-Protocol#trend-yearly-request)
  
