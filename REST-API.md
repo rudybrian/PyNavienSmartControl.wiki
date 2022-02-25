@@ -1,5 +1,7 @@
 # API Endpoints
 
+Limited information on these endpoint URLs was derived from `https://uscv2.naviensmartcontrol.com/Help`
+
 All API endpoints are prefixed with `https://uscv2.naviensmartcontrol.com` (e.g. `https://uscv2.naviensmartcontrol.com/api/requestDeviceList`)
 
 ### userFindId
