@@ -74,11 +74,10 @@ loops 3 times (index 0-2), one loop per channel (13 bytes per channel)
 -channel.heatingMaxinumSettingWaterTemperature = 00 & 0xFF = 0
 -channel.useOnDemand = 00 matched to enum UNKNOWN and set to KDEnum.OnDemandFlag.UNKNOWN
 -channel.heatingControl = 01 matched to enum SUPPLY and set to KDEnum.HeatingControl.SUPPLY
--channel.wwsdFlag = 00 matched to enum OK and set to KDEnum.WWSDFlag.OK
--channel.commercialLock derived from wwsdFlag hex value, matched to enum OK and set to KDEnum.CommercialLockFlag.OK
--channel.hotwaterPossibility derived from wwsdFlag hex value, matched to enum OFF and set to KDEnum.NFBWaterFlag.OFF
--channel.recirculationPossibility derived from wwsdFlag hex value, matched to enum OFF and set to KDEnum.RecirculationFlag.OFF
--channel.highTemperature = 00 matched to enum TEMPERATURE_60 and set to KDEnum.HighTemperature.TEMPERATURE_60
+-channel.wwsdFlag = 00 wwsdFlag is a bitfield. For bits in byte: 76543210 -> 0 is boolean matched to enum OK and set to KDEnum.WWSDFlag.OK
+-channel.commercialLock derived from wwsdFlag bitfield value (For bits in byte: 76543210 -> 1 is commercialLock), 0 matched to enum OK and set to KDEnum.CommercialLockFlag.OK
+-channel.hotwaterPossibility derived from wwsdFlag bitfield value (For bits in byte: 76543210 -> 2 is hotwaterPossibility),  0 matched to enum OFF and set to KDEnum.NFBWaterFlag.OFF
+-channel.recirculationPossibility derived from wwsdFlag bitfield value (For bits in byte: 76543210 -> 3 is recirculationPossibility), matched to enum OFF and set to KDEnum.RecirculationFlag.OFF
 -channel.useWarmWater = 02 matched to enum OFF and set to KDEnum.OnOFFFlag.OFF 
 -would also read two more bytes for channel.mininumSettingRecirculationTemperature and channel.maxinumSettingRecirculationTemperature if the computed firmware version is >1500, but the app does not properly evaluate this condition (bug)
 02 00 00 01 00 00 00 00 00 01 00 00 02
@@ -93,10 +92,10 @@ loops 3 times (index 0-2), one loop per channel (13 bytes per channel)
 -channel.heatingMaxinumSettingWaterTemperature = 20 & 0xFF = 32 dec (probably a default value as this feature is not in use)
 -channel.useOnDemand = 03 matched to enum WARMUP and set to KDEnum.OnDemandFlag.WARMUP
 -channel.heatingControl = 01 matched to enum SUPPLY and set to KDEnum.HeatingControl.SUPPLY
--channel.wwsdFlag = 00 matched to enum OK and set to KDEnum.WWSDFlag.OK
--channel.commercialLock derived from wwsdFlag hex value, matched to enum OK and set to KDEnum.CommercialLockFlag.OK
--channel.hotwaterPossibility derived from wwsdFlag hex value, matched to enum OFF and set to KDEnum.NFBWaterFlag.OFF
--channel.recirculationPossibility derived from wwsdFlag hex value, matched to enum OFF and set to KDEnum.RecirculationFlag.OFF
+-channel.wwsdFlag = 00 wwsdFlag is a bitfield. For bits in byte: 76543210 -> 0 is boolean matched to enum OK and set to KDEnum.WWSDFlag.OK
+-channel.commercialLock derived from wwsdFlag bitfield value (For bits in byte: 76543210 -> 1 is commercialLock), 0 matched to enum OK and set to KDEnum.CommercialLockFlag.OK
+-channel.hotwaterPossibility derived from wwsdFlag bitfield value (For bits in byte: 76543210 -> 2 is hotwaterPossibility),  0 matched to enum OFF and set to KDEnum.NFBWaterFlag.OFF
+-channel.recirculationPossibility derived from wwsdFlag bitfield value (For bits in byte: 76543210 -> 3 is recirculationPossibility), matched to enum OFF and set to KDEnum.RecirculationFlag.OFF
 -channel.highTemperature = 00 matched to enum TEMPERATURE_60 and set to KDEnum.HighTemperature.TEMPERATURE_60
 -channel.useWarmWater = 01 matched to enum ON KDEnum.OnOFFFlag.ON
 -would also read two more bytes for channel.mininumSettingRecirculationTemperature and channel.maxinumSettingRecirculationTemperature if the computed firmware version is >1500, but the app does not properly evaluate this condition (bug)
