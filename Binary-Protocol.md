@@ -194,11 +194,11 @@ Status response details start at array position 12 (byte 13):
 controllerVersion = 13 05
 pannelVersion = 1c 00
 deviceSorting = 01 matched to enum NPE and set to KDEnum.DeviceSorting.NPE
-deviceCount = 01
+deviceCount = 01 Corresponds with the number of devices on serial bus (if more than 1 => cascaded devices)
 currentChannel = 03 (device is connected to serial port 3 on the Navilink)
-deviceNumber = 01
+deviceNumber = 01 Corresponds with this device's address on the serial bus
 errorCD = (00 & 0xFF) + (00 & 0xFF) * 256 = 0
-operationDeviceNumber = 01
+operationDeviceNumber = 01 This changes to 0 when the unit is not actively running. This is also used to compute stats for cascaded devices
 AverageCalorimeter = 2f & 0xFF = 2F (47 dec, this is converted in the app by 47 / 2 = 23.5 %)
 gasInstantUse = (b3 & 0xFF) + (22 & 0xFF) * 256 = 0xB3 + (0x22 * 256) = 179 + 8704 = 8883 (This is converted from kilocalories in the app by 8883 * 3.968 = 35,247.744 and rounded to 35,247.7 BTU. If converted accurately, should actually be 35,227.02 BTU)
 gasAccumulatedUse = c7 40 00 00 treat as little endian and convert to int = 16583 (This is converted from m^3/10 in the app by 16583 * 35.314667 / 10.0 = 58,562.3122861 and rounded to 58562.3 ft^3)
