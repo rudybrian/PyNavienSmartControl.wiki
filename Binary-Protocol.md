@@ -60,44 +60,44 @@ Example: `00` = 0 dec
 
 The rest of the Channel Information Response starts at array position 12 (byte 13)
 ```
-channelUse = 04 matched to enum CHANNEL_3_USE and set to KDEnum.ChannelUse.CHANNEL_3_USE (NPE device is connected to NaviLink serial port 3)
+channelUse = 04 matched to enum CHANNEL_3_USE and set to ChannelUse.CHANNEL_3_USE (NPE device is connected to NaviLink serial port 3)
 computed firmware version = swVersionMajor * 100 + swVersionMinor = 1400 dec since this is < 1500, b1 = 13 (otherwise b1 = 15)
 loops 3 times (index 0-2), one loop per channel (13 bytes per channel)
 01 00 00 01 00 00 00 00 00 01 00 00 02 
 -channel.channel = 01
--channel.deviceSorting = 00 matched to enum NO_DEVICE and set to KDEnum.DeviceSorting.NO_DEVICE
+-channel.deviceSorting = 00 matched to enum NO_DEVICE and set to DeviceSorting.NO_DEVICE
 -channel.deviceCount = 00
--channel.deviceTempFlag = 01 matched to enum CELSIUS and set to KDEnum.TemperatureType.CELSIUS
+-channel.deviceTempFlag = 01 matched to enum CELSIUS and set to TemperatureType.CELSIUS
 -channel.mininumSettingWaterTemperature = 00 & 0xFF = 0
 -channel.maxinumSettingWaterTemperature = 00 & 0xFF = 0
 -channel.heatingMininumSettingWaterTemperature = 00 & 0xFF = 0
 -channel.heatingMaxinumSettingWaterTemperature = 00 & 0xFF = 0
--channel.useOnDemand = 00 matched to enum UNKNOWN and set to KDEnum.OnDemandFlag.UNKNOWN
--channel.heatingControl = 01 matched to enum SUPPLY and set to KDEnum.HeatingControl.SUPPLY
--channel.wwsdFlag = 00 wwsdFlag is a bitfield. For bits in byte: 76543210 -> 0 is boolean matched to enum OK and set to KDEnum.WWSDFlag.OK
--channel.commercialLock derived from wwsdFlag bitfield value (For bits in byte: 76543210 -> 1 is commercialLock), 0 matched to enum OK and set to KDEnum.CommercialLockFlag.OK
--channel.hotwaterPossibility derived from wwsdFlag bitfield value (For bits in byte: 76543210 -> 2 is hotwaterPossibility),  0 matched to enum OFF and set to KDEnum.NFBWaterFlag.OFF
--channel.recirculationPossibility derived from wwsdFlag bitfield value (For bits in byte: 76543210 -> 3 is recirculationPossibility), matched to enum OFF and set to KDEnum.RecirculationFlag.OFF
--channel.useWarmWater = 02 matched to enum OFF and set to KDEnum.OnOFFFlag.OFF 
+-channel.useOnDemand = 00 matched to enum UNKNOWN and set to OnDemandFlag.UNKNOWN
+-channel.heatingControl = 01 matched to enum SUPPLY and set to HeatingControl.SUPPLY
+-channel.wwsdFlag = 00 wwsdFlag is a bitfield. For bits in byte: 76543210 -> 0 is boolean matched to enum OK and set to WWSDFlag.OK
+-channel.commercialLock derived from wwsdFlag bitfield value (For bits in byte: 76543210 -> 1 is commercialLock), 0 matched to enum OK and set to CommercialLockFlag.OK
+-channel.hotwaterPossibility derived from wwsdFlag bitfield value (For bits in byte: 76543210 -> 2 is hotwaterPossibility),  0 matched to enum OFF and set to NFBWaterFlag.OFF
+-channel.recirculationPossibility derived from wwsdFlag bitfield value (For bits in byte: 76543210 -> 3 is recirculationPossibility), matched to enum OFF and set to RecirculationFlag.OFF
+-channel.useWarmWater = 02 matched to enum OFF and set to OnOFFFlag.OFF 
 -would also read two more bytes for channel.mininumSettingRecirculationTemperature and channel.maxinumSettingRecirculationTemperature if the computed firmware version is >1500, but the app does not properly evaluate this condition (bug)
 02 00 00 01 00 00 00 00 00 01 00 00 02
 03 01 01 02 62 b6 20 20 03 01 00 00 01
 -channel.channel = 03
--channel.deviceSorting = 01 matched to enum NPE and set to KDEnum.DeviceSorting.NPE
+-channel.deviceSorting = 01 matched to enum NPE and set to DeviceSorting.NPE
 -channel.deviceCount = 01
--channel.deviceTempFlag = 02 matched to enum FAHRENHEIT and set to KDEnum.TemperatureType.FAHRENHEIT
+-channel.deviceTempFlag = 02 matched to enum FAHRENHEIT and set to TemperatureType.FAHRENHEIT
 -channel.mininumSettingWaterTemperature = 62 & 0xFF = 98 dec
 -channel.maxinumSettingWaterTemperature = b6 & 0xFF = 182 dec
 -channel.heatingMininumSettingWaterTemperature = 20 & 0xFF = 32 dec (probably a default value as this feature is not in use)
 -channel.heatingMaxinumSettingWaterTemperature = 20 & 0xFF = 32 dec (probably a default value as this feature is not in use)
--channel.useOnDemand = 03 matched to enum WARMUP and set to KDEnum.OnDemandFlag.WARMUP
--channel.heatingControl = 01 matched to enum SUPPLY and set to KDEnum.HeatingControl.SUPPLY
--channel.wwsdFlag = 00 wwsdFlag is a bitfield. For bits in byte: 76543210 -> 0 is boolean matched to enum OK and set to KDEnum.WWSDFlag.OK
--channel.commercialLock derived from wwsdFlag bitfield value (For bits in byte: 76543210 -> 1 is commercialLock), 0 matched to enum OK and set to KDEnum.CommercialLockFlag.OK
--channel.hotwaterPossibility derived from wwsdFlag bitfield value (For bits in byte: 76543210 -> 2 is hotwaterPossibility),  0 matched to enum OFF and set to KDEnum.NFBWaterFlag.OFF
--channel.recirculationPossibility derived from wwsdFlag bitfield value (For bits in byte: 76543210 -> 3 is recirculationPossibility), matched to enum OFF and set to KDEnum.RecirculationFlag.OFF
--channel.highTemperature = 00 matched to enum TEMPERATURE_60 and set to KDEnum.HighTemperature.TEMPERATURE_60
--channel.useWarmWater = 01 matched to enum ON KDEnum.OnOFFFlag.ON
+-channel.useOnDemand = 03 matched to enum WARMUP and set to OnDemandFlag.WARMUP
+-channel.heatingControl = 01 matched to enum SUPPLY and set to HeatingControl.SUPPLY
+-channel.wwsdFlag = 00 wwsdFlag is a bitfield. For bits in byte: 76543210 -> 0 is boolean matched to enum OK and set to WWSDFlag.OK
+-channel.commercialLock derived from wwsdFlag bitfield value (For bits in byte: 76543210 -> 1 is commercialLock), 0 matched to enum OK and set to CommercialLockFlag.OK
+-channel.hotwaterPossibility derived from wwsdFlag bitfield value (For bits in byte: 76543210 -> 2 is hotwaterPossibility),  0 matched to enum OFF and set to NFBWaterFlag.OFF
+-channel.recirculationPossibility derived from wwsdFlag bitfield value (For bits in byte: 76543210 -> 3 is recirculationPossibility), matched to enum OFF and set to RecirculationFlag.OFF
+-channel.highTemperature = 00 matched to enum TEMPERATURE_60 and set to HighTemperature.TEMPERATURE_60
+-channel.useWarmWater = 01 matched to enum ON OnOFFFlag.ON
 -would also read two more bytes for channel.mininumSettingRecirculationTemperature and channel.maxinumSettingRecirculationTemperature if the computed firmware version is >1500, but the app does not properly evaluate this condition (bug)
 ```
 
@@ -125,8 +125,8 @@ commandCount = 01
 currentControlChannel = 03 (NPE device is connected to Navilink serial port 3)
 deviceNumber = 01 (first device on the serial bus)
 controlSorting = 01  (1 for deviceInfo requests, and 2 for deviceControlWeekly and deviceControl)
-infoItem = 02 matched to enum STATE and set to KDEnum.ControlType.STATE (This field is only used when info is requested as per this request)
-controlItem = 00 matched to enum UNKNOWN and set to KDEnum.ControlType.UNKNOWN (This field is only used when controlling)
+infoItem = 02 matched to enum STATE and set to ControlType.STATE (This field is only used when info is requested as per this request)
+controlItem = 00 matched to enum UNKNOWN and set to ControlType.UNKNOWN (This field is only used when controlling)
 controlValue = 00 (this is set to 0 for info requests, 1 for setting weekly schedule info or another value when controlling)
 controlValue_WeeklyDay = 00
 controlValue_WeeklyCount = 00
@@ -186,14 +186,14 @@ controlValue_WeeklyDay_10_Flag = 00
 Common response header:
 deviceID = XX XX XX XX XX XX XX XX
 countryCD = 01
-controlType = 02 matched to enum STATE and set to KDEnum.ControlType.STATE
+controlType = 02 matched to enum STATE and set to ControlType.STATE
 swVersionMajor = 0e & 0xFF = 14 dec
 swVersionMinor = 00 & 0xFF = 0
 
 Status response details start at array position 12 (byte 13):
 controllerVersion = 13 05
 pannelVersion = 1c 00
-deviceSorting = 01 matched to enum NPE and set to KDEnum.DeviceSorting.NPE
+deviceSorting = 01 matched to enum NPE and set to DeviceSorting.NPE
 deviceCount = 01 Corresponds with the number of devices on serial bus (if more than 1 => cascaded devices)
 currentChannel = 03 (device is connected to serial port 3 on the Navilink)
 deviceNumber = 01 Corresponds with this device's address on the serial bus
@@ -209,17 +209,17 @@ hotWaterTemperature = 3b & 0xFF = 59 (F, this is actually the inlet temperature 
 heatSettingTemperature = 00 & 0xFF = 0
 currentWorkingFluidTemperature = 20 & 0xFF = 32 dec (probably a default value when not using external recirc)
 currentReturnWaterTemperature = 20 & 0xFF = 32 dec (probably a default value when not using external recirc)
-powerStatus = 01 matched to enum ON and set to KDEnum.OnOFFFlag.ON
-heatStatus = 02 matched to enum OFF and set to KDEnum.OnOFFFlag.OFF
-useOnDemand = 02 matched to enum OFF and set to KDEnum.OnOFFFlag.OFF
-weeklyControl = 02 matched to enum OFF and set to KDEnum.OnOFFFlag.OFF
+powerStatus = 01 matched to enum ON and set to OnOFFFlag.ON
+heatStatus = 02 matched to enum OFF and set to OnOFFFlag.OFF
+useOnDemand = 02 matched to enum OFF and set to OnOFFFlag.OFF
+weeklyControl = 02 matched to enum OFF and set to OnOFFFlag.OFF
 totalDaySequence = 00
 Loops 7 times (0-6), one for each day of week contained in the status response
 -matches day.daySequence to enums defined in KDWeekly.DayOfWeek based on values 01-07 in binary data
 -for array position 43 (byte 44) = 01:
 01 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
 --weeklyTotalCount = 00 (loops again from 0 to day.weeklyTotalCount max of 10 on/off times per day of week)
----reads 3 byte sets of hour, minute and KDEnum.OnOFFFlag enum
+---reads 3 byte sets of hour, minute and OnOFFFlag enum
 00 00 00 
 00 00 00 
 00 00 00 
@@ -254,7 +254,7 @@ deviceNumber = 01 (first device on the serial bus)
 controlSorting = 02 (1 for deviceInfo requests, and 2 for deviceControlWeekly and deviceControl)
 infoItem = 00 (this field is set to 0 when controlling)
 controlItem = 01 matched to enum POWER
-controlValue = 02 This corresponds with enum OFF in KDEnum.OnOFFFlag
+controlValue = 02 This corresponds with enum OnOFFFlag.OFF
 ```
 #### Example: Turn on Power
 ```
@@ -271,7 +271,7 @@ deviceNumber = 01 (first device on the serial bus)
 controlSorting = 02 (1 for deviceInfo requests, and 2 for deviceControlWeekly and deviceControl)
 infoItem = 00 (this field is set to 0 when controlling)
 controlItem = 01 matched to enum POWER
-controlValue = 01 This corresponds with enum ON in KDEnum.OnOFFFlag
+controlValue = 01 This corresponds with enum OnOFFFlag.ON
 ```
 #### Example: Setting temperature to 120
 ```
@@ -289,6 +289,55 @@ controlSorting = 02 (deviceControl)
 infoItem = 00 (this field is set to 0 when controlling)
 controlItem = 03 matched to enum WATER_TEMPERATURE
 controlValue = 78 (120 dec)
+```
+#### Example: Adding two weekly schedule entries for Sunday at 01:10 and 02:00 both for off
+```
+00000000  07 99 00 a6 37 00 XX XX  XX XX XX XX XX XX 01 03
+00000010  01 02 00 06 01 01 02 01  0a 02 02 00 02 00 00 00
+00000020  00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00
+00000030  00 00 00 00 00
+```
+```
+Rest of status request follows starting at array position 14 (byte 15):
+commandCount = 01
+currentControlChannel = 03 (NPE device is connected to Navilink serial port 3)
+deviceNumber = 01 (first device on the serial bus)
+controlSorting = 02 (deviceControl)
+infoItem = 00 (this field is set to 0 when controlling)
+controlItem = 06 matched to enum DeviceControl.WEEKLY
+controlValue = 01 matched to enum OnOFFFlag.ON
+controlValue_WeeklyDay = 01 corresponds with enum DayOfWeek.SUN
+controlValue_WeeklyCount = 02 (total of 2 entries)
+controlValue_WeeklyDay_1_Hour = 01 (1AM 24H time)
+controlValue_WeeklyDay_1_Minute = 0a (10 dec => 01:10)
+controlValue_WeeklyDay_1_Flag = 02 corresponds with enum OnOFFFlag.OFF
+controlValue_WeeklyDay_2_Hour = 02 (2AM 24H time)
+controlValue_WeeklyDay_2_Minute = 00 (0 dec => 02:00)
+controlValue_WeeklyDay_2_Flag = 02 corresponds with enum OnOFFFlag.OFF
+controlValue_WeeklyDay_3_Hour = 00
+controlValue_WeeklyDay_3_Minute = 00
+controlValue_WeeklyDay_3_Flag = 00
+controlValue_WeeklyDay_4_Hour = 00
+controlValue_WeeklyDay_4_Minute = 00
+controlValue_WeeklyDay_4_Flag = 00
+controlValue_WeeklyDay_5_Hour = 00
+controlValue_WeeklyDay_5_Minute = 00
+controlValue_WeeklyDay_5_Flag = 00
+controlValue_WeeklyDay_6_Hour = 00
+controlValue_WeeklyDay_6_Minute = 00
+controlValue_WeeklyDay_6_Flag = 00
+controlValue_WeeklyDay_7_Hour = 00
+controlValue_WeeklyDay_7_Minute = 00
+controlValue_WeeklyDay_7_Flag = 00
+controlValue_WeeklyDay_8_Hour = 00
+controlValue_WeeklyDay_8_Minute = 00
+controlValue_WeeklyDay_8_Flag = 00
+controlValue_WeeklyDay_9_Hour = 00
+controlValue_WeeklyDay_9_Minute = 00
+controlValue_WeeklyDay_9_Flag = 00
+controlValue_WeeklyDay_10_Hour = 00
+controlValue_WeeklyDay_10_Minute = 00
+controlValue_WeeklyDay_10_Flag = 00
 ```
 
 ## Device Control Response
@@ -308,7 +357,7 @@ commandCount = 01
 currentControlChannel = 03 (NPE device is connected to Navilink serial port 3)
 deviceNumber = 01 (first device on the serial bus)
 controlSorting = 01 (deviceInfo)
-infoItem = 03 matched to KDEnum.ControlType.TREND_SAMPLE
+infoItem = 03 matched to ControlType.TREND_SAMPLE
 controlItem = 00
 controlValue = 00
 ```
@@ -324,14 +373,14 @@ controlValue = 00
 Common response header:
 deviceID = XX XX XX XX XX XX XX XX
 countryCD = 01
-controlType = 03 matched to enum KDEnum.ControlType.TREND_SAMPLE
+controlType = 03 matched to enum ControlType.TREND_SAMPLE
 swVersionMajor = 0e & 0xFF = 14 dec
 swVersionMinor = 00 & 0xFF = 0
 
 The app does not use the following (status-like) response details starting at array position 12 (byte 13):
 controllerVersion = 13 05
 pannelVersion = 1c 00
-deviceSorting = 01 matched to enum NPE and set to KDEnum.DeviceSorting.NPE
+deviceSorting = 01 matched to enum NPE and set to DeviceSorting.NPE
 deviceCount = 01
 currentChannel = 03 (device is connected to serial port 3 on the Navilink)
 deviceNumber = 01
@@ -359,7 +408,7 @@ commandCount = 01
 currentControlChannel = 03 (NPE device is connected to Navilink serial port 3)
 deviceNumber = 01 (first device on the serial bus)
 controlSorting = 01 (deviceInfo)
-infoItem = 04 matched to KDEnum.ControlType.TREND_MONTH
+infoItem = 04 matched to ControlType.TREND_MONTH
 controlItem = 00
 controlValue = 00
 ```
@@ -415,14 +464,14 @@ controlValue = 00
 Common response header:
 deviceID = XX XX XX XX XX XX XX XX
 countryCD = 01
-controlType = 04 matched to enum KDEnum.ControlType.TREND_MONTH
+controlType = 04 matched to enum ControlType.TREND_MONTH
 swVersionMajor = 0e & 0xFF = 14 dec
 swVersionMinor = 00 & 0xFF = 0
 
 The app does not use the following (status-like) response details starting at array position 12 (byte 13):
 controllerVersion = 13 05
 pannelVersion = 1c 00
-deviceSorting = 01 matched to enum NPE and set to KDEnum.DeviceSorting.NPE
+deviceSorting = 01 matched to enum NPE and set to DeviceSorting.NPE
 deviceCount = 01
 currentChannel = 03 (device is connected to serial port 3 on the Navilink)
 deviceNumber = 01
@@ -469,7 +518,7 @@ commandCount = 01
 currentControlChannel = 03 (NPE device is connected to Navilink serial port 3)
 deviceNumber = 01 (first device on the serial bus)
 controlSorting = 01 (deviceInfo)
-infoItem = 05 matched to KDEnum.ControlType.TREND_YEAR
+infoItem = 05 matched to ControlType.TREND_YEAR
 controlItem = 00
 controlValue = 00
 ```
@@ -517,14 +566,14 @@ controlValue = 00
 Common response header:
 deviceID = XX XX XX XX XX XX XX XX
 countryCD = 01
-controlType = 05 matched to enum KDEnum.ControlType.TREND_YEAR
+controlType = 05 matched to enum ControlType.TREND_YEAR
 swVersionMajor = 0e & 0xFF = 14 dec
 swVersionMinor = 00 & 0xFF = 0
 
 The app does not use the following (status-like) response details starting at array position 12 (byte 13):
 controllerVersion = 13 05
 pannelVersion = 1c 00
-deviceSorting = 01 matched to enum NPE and set to KDEnum.DeviceSorting.NPE
+deviceSorting = 01 matched to enum NPE and set to DeviceSorting.NPE
 deviceCount = 01
 currentChannel = 03 (device is connected to serial port 3 on the Navilink)
 deviceNumber = 01
